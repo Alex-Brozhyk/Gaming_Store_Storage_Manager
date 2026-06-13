@@ -1,0 +1,78 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FinaleProject.Views"
+        x:Class="FinaleProject.Views.OrderDetailsWindow"
+        Title="Деталі замовлення"
+        Width="700" Height="540"
+        MinWidth="500" MinHeight="400"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="16">
+
+        <Border Grid.Row="0"
+                x:Name="StatusBanner"
+                CornerRadius="4"
+                Padding="12 8"
+                Margin="0 0 0 12">
+            <TextBlock x:Name="StatusBannerText"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="White"/>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="0 0 0 12">
+            <TextBlock x:Name="OrderTitle"
+                       FontSize="18" FontWeight="Bold"
+                       Margin="0 0 0 8"/>
+            <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="Клієнт" FontSize="11" Foreground="Gray"/>
+                    <TextBlock x:Name="CustomerNameLabel" FontSize="14"/>
+                    <TextBlock Text="Email" FontSize="11" Foreground="Gray" Margin="0 6 0 0"/>
+                    <TextBlock x:Name="CustomerEmailLabel" FontSize="14"/>
+                    <TextBlock Text="Телефон" FontSize="11" Foreground="Gray" Margin="0 6 0 0"/>
+                    <TextBlock x:Name="CustomerPhoneLabel" FontSize="14"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                    <TextBlock Text="Дата замовлення" FontSize="11" Foreground="Gray"/>
+                    <TextBlock x:Name="OrderDateLabel" FontSize="14"/>
+                    <TextBlock Text="Сума" FontSize="11" Foreground="Gray" Margin="0 6 0 0"/>
+                    <TextBlock x:Name="OrderTotalLabel" FontSize="14" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <Border Grid.Row="2" BorderBrush="Gray" BorderThickness="0 0 0 1"
+                Margin="0 0 0 12" Opacity="0.3"/>
+
+        <DataGrid Grid.Row="3"
+                  x:Name="ItemsGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"
+                  x:DataType="local:OrderItemRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар"
+                                    Binding="{Binding ProductName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Ціна за од."
+                                    Binding="{Binding UnitPrice, StringFormat={}{0:F2} ₴}"
+                                    Width="120"/>
+                <DataGridTextColumn Header="Кількість"
+                                    Binding="{Binding Quantity}"
+                                    Width="90"/>
+                <DataGridTextColumn Header="Сума"
+                                    Binding="{Binding Total, StringFormat={}{0:F2} ₴}"
+                                    Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="4"
+                Content="Закрити"
+                Width="100"
+                HorizontalAlignment="Right"
+                Margin="0 12 0 0"
+                Click="Close_Click"/>
+    </Grid>
+</Window>

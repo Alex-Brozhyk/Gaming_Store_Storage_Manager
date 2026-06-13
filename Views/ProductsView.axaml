@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FinaleProject.Views"
+             x:Class="FinaleProject.Views.ProductsView">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12 6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="12">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 8">
+            <TextBox Grid.Column="0"
+                     x:Name="SearchBox"
+                     Watermark="Пошук за назвою..."
+                     Margin="0 0 8 0"
+                     Height="32"
+                     TextChanged="SearchBox_TextChanged"/>
+            <ComboBox Grid.Column="1"
+                      x:Name="CategoryFilter"
+                      PlaceholderText="Усі категорії"
+                      Width="180"
+                      Height="32"
+                      Margin="0 0 8 0"
+                      SelectionChanged="CategoryFilter_SelectionChanged"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6"
+                        VerticalAlignment="Center">
+                <CheckBox x:Name="ShowInactiveCheckBox"
+                          Content="Показати зняті з продажу"
+                          IsCheckedChanged="ShowInactive_Changed"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="0 0 0 8">
+            <Button Grid.Column="0" Content="Додати товар"
+                    Margin="0 0 6 0"
+                    Click="AddProduct_Click"/>
+            <Button Grid.Column="1" Content="Редагувати"
+                    Margin="0 0 6 0"
+                    Click="EditProduct_Click"/>
+            <Button Grid.Column="2" Content="Переглянути деталі"
+                    Click="ViewDetails_Click"/>
+            <Button Grid.Column="4" Content="Зняти з продажу"
+                    x:Name="ToggleActiveButton"
+                    Background="#ffcdd2"
+                    Click="ToggleActive_Click"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  x:Name="ProductsGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"
+                  SelectionMode="Single"
+                  SelectionChanged="ProductsGrid_SelectionChanged"
+                  x:DataType="local:ProductRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Назва"
+                                    Binding="{Binding Name}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Ціна"
+                                    Binding="{Binding Price, StringFormat={}{0:F2} ₴}"
+                                    Width="90"/>
+                <DataGridTextColumn Header="Знижка"
+                                    Binding="{Binding DiscountPercent, StringFormat={}{0}%}"
+                                    Width="70"/>
+                <DataGridTextColumn Header="Кінцева ціна"
+                                    Binding="{Binding FinalPrice, StringFormat={}{0:F2} ₴}"
+                                    Width="110"/>
+                <DataGridTextColumn Header="Кількість"
+                                    Binding="{Binding StockQuantity}"
+                                    Width="80"/>
+                <DataGridTextColumn Header="Категорія"
+                                    Binding="{Binding CategoryName}"
+                                    Width="120"/>
+                <DataGridTextColumn Header="Виробник"
+                                    Binding="{Binding ManufacturerName}"
+                                    Width="110"/>
+                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding StatusText}"
+                                    Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</UserControl>

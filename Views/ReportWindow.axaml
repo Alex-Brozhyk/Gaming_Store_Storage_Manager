@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FinaleProject.Views"
+        x:Class="FinaleProject.Views.ReportWindow"
+        Title="Звіт"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+
+        <StackPanel Grid.Row="0" Margin="0 0 0 10">
+            <TextBlock x:Name="ReportTitle"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Margin="0 0 0 4"/>
+            <TextBlock x:Name="ReportPeriod"
+                       FontSize="12"
+                       Foreground="Gray"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1"
+                  x:Name="ReportGrid"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"/>
+
+        <Button Grid.Row="2"
+                Content="Закрити"
+                Width="100"
+                HorizontalAlignment="Right"
+                Margin="0 10 0 0"
+                Click="Close_Click"/>
+
+    </Grid>
+</Window>

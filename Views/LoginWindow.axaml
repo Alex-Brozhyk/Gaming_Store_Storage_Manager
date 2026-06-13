@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FinaleProject.Views.LoginWindow"
+        Title="Підключення до бази даних"
+        Width="420" Height="370"
+        WindowStartupLocation="CenterScreen"
+        >
+
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="Margin" Value="0 8 0 2"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="24" Spacing="0">
+
+        <TextBlock Text="Підключення до MySQL"
+                   FontSize="18" FontWeight="Bold"
+                   Margin="0 0 0 16"/>
+
+        <Grid ColumnDefinitions="*,12,Auto">
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Сервер" Classes="label"/>
+                <TextBox x:Name="ServerBox" Text="localhost"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Порт" Classes="label"/>
+                <TextBox x:Name="PortBox" Text="3306" Width="80"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="База даних" Classes="label"/>
+        <TextBox x:Name="DatabaseBox" Text="gaming_store"/>
+
+        <TextBlock Text="Користувач" Classes="label"/>
+        <TextBox x:Name="UserBox" Text="root"/>
+
+        <TextBlock Text="Пароль" Classes="label"/>
+        <TextBox x:Name="PasswordBox" PasswordChar="•"/>
+
+        <TextBlock x:Name="ErrorLabel"
+                   Foreground="Red"
+                   FontSize="12"
+                   Margin="0 8 0 0"
+                   IsVisible="False"
+                   TextWrapping="Wrap"/>
+
+        <Button x:Name="ConnectButton"
+                Content="Підключитись"
+                HorizontalAlignment="Stretch"
+                Background="#c8e6c9"
+                Height="36"
+                Margin="0 16 0 0"
+                Click="Connect_Click"/>
+
+    </StackPanel>
+</Window>

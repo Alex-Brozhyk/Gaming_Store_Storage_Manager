@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FinaleProject.Views"
+             x:Class="FinaleProject.Views.CreateOrderView">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12 6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="12">
+
+        <Border Grid.Row="0"
+                x:Name="SuccessBanner"
+                Background="#388e3c"
+                CornerRadius="4"
+                Padding="12 8"
+                Margin="0 0 0 8"
+                IsVisible="False">
+            <TextBlock Text="✓ Замовлення успішно оформлено!"
+                       Foreground="White"
+                       FontSize="13"/>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0 0 0 8">
+
+            <StackPanel Grid.Column="0" Spacing="6" Margin="0 0 20 0">
+                <TextBox x:Name="NameBox" Watermark="Ім'я клієнта" Width="200"/>
+                <TextBox x:Name="PhoneBox" Watermark="Телефон" Width="200"/>
+                <TextBox x:Name="EmailBox" Watermark="Email" Width="200"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+                <Button Content="Додати товар до замовлення"
+                        Background="#c8e6c9"
+                        Width="220" Height="34"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Click="AddItem_Click"/>
+                <Button Content="Вилучити товар з замовлення"
+                        Background="#ffcdd2"
+                        Width="220" Height="34"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Click="RemoveItem_Click"/>
+            </StackPanel>
+
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  x:Name="ItemsGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"
+                  SelectionMode="Single"
+                  x:DataType="local:OrderItemRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар"
+                                    Binding="{Binding ProductName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Ціна за од."
+                                    Binding="{Binding UnitPrice, StringFormat={}{0:F2} ₴}"
+                                    Width="120"/>
+                <DataGridTextColumn Header="Кількість"
+                                    Binding="{Binding Quantity}"
+                                    Width="90"/>
+                <DataGridTextColumn Header="Сума"
+                                    Binding="{Binding Total, StringFormat={}{0:F2} ₴}"
+                                    Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" Margin="0 8 0 0">
+            <TextBlock Grid.Column="0"
+                       x:Name="TotalLabel"
+                       Text="Сума: 0,00 ₴"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+            <Button Grid.Column="1"
+                    Content="Очистити форму"
+                    Margin="0 0 8 0"
+                    Click="ClearForm_Click"/>
+            <Button Grid.Column="2"
+                    Content="Оформити замовлення"
+                    Background="#c8e6c9"
+                    Click="PlaceOrder_Click"/>
+        </Grid>
+
+    </Grid>
+</UserControl>

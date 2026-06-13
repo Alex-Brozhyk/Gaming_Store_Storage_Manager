@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FinaleProject.Views.ConfirmDialog"
+        Title="Підтвердження"
+        Width="420" Height="160"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Grid RowDefinitions="*,Auto" Margin="20">
+
+        <TextBlock Grid.Row="0"
+                   x:Name="MessageText"
+                   TextWrapping="Wrap"
+                   VerticalAlignment="Center"
+                   FontSize="14"/>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0 12 0 0">
+            <Button Grid.Column="1"
+                    Content="Так"
+                    Width="90"
+                    Background="#c8e6c9"
+                    Margin="0 0 8 0"
+                    Click="Yes_Click"/>
+            <Button Grid.Column="2"
+                    Content="Ні"
+                    Width="90"
+                    Background="#ffcdd2"
+                    Click="No_Click"/>
+        </Grid>
+
+    </Grid>
+</Window>

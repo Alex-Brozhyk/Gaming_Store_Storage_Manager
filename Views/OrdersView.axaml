@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FinaleProject.Views"
+             x:Class="FinaleProject.Views.OrdersView">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12 6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="12">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 8">
+            <TextBox Grid.Column="0"
+                     x:Name="SearchBox"
+                     Watermark="Пошук за клієнтом або email..."
+                     Margin="0 0 8 0"
+                     Height="32"
+                     TextChanged="SearchBox_TextChanged"/>
+            <ComboBox Grid.Column="1"
+                      x:Name="StatusFilter"
+                      PlaceholderText="Усі статуси"
+                      Width="200"
+                      Height="32"
+                      SelectionChanged="StatusFilter_SelectionChanged"/>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0 0 0 8">
+            <Button Grid.Column="0"
+                    Content="Переглянути замовлення"
+                    Click="ViewOrder_Click"/>
+            <Button Grid.Column="2"
+                    Content="Скасувати замовлення"
+                    x:Name="CancelOrderButton"
+                    Background="#ffcdd2"
+                    Click="CancelOrder_Click"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  x:Name="OrdersGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"
+                  SelectionMode="Single"
+                  SelectionChanged="OrdersGrid_SelectionChanged"
+                  x:DataType="local:OrderRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="60"/>
+                <DataGridTextColumn Header="Клієнт"
+                                    Binding="{Binding CustomerName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Email"
+                                    Binding="{Binding Email}"
+                                    Width="180"/>
+                <DataGridTextColumn Header="Дата"
+                                    Binding="{Binding OrderDate}"
+                                    Width="120"/>
+                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding StatusDisplay}"
+                                    Width="160"/>
+                <DataGridTextColumn Header="Сума"
+                                    Binding="{Binding Total, StringFormat={}{0:F2} ₴}"
+                                    Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</UserControl>

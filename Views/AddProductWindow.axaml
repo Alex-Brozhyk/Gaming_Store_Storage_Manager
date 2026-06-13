@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FinaleProject.Views.AddProductWindow"
+        Title="Додати товар"
+        Width="560" Height="620"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0 0 0 8"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0 0 0 8"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Margin" Value="0 4 0 2"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="Gray"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="*,Auto" Margin="16">
+
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Spacing="0">
+
+                <TextBlock Text="ЗАГАЛЬНІ ХАРАКТЕРИСТИКИ"
+                           FontWeight="Bold" FontSize="13"
+                           Margin="0 0 0 10"/>
+
+                <TextBlock Text="Назва товару" Classes="label"/>
+                <TextBox x:Name="NameBox" Watermark="Назва товару"/>
+
+                <Grid ColumnDefinitions="*,16,*">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Ціна (₴)" Classes="label"/>
+                        <TextBox x:Name="PriceBox" Watermark="0.00"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Кількість" Classes="label"/>
+                        <TextBox x:Name="StockBox" Watermark="0"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,16,*">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Знижка (%)" Classes="label"/>
+                        <TextBox x:Name="DiscountBox" Watermark="0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Гарантія (міс.)" Classes="label"/>
+                        <TextBox x:Name="WarrantyBox" Watermark="12"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Виробник" Classes="label"/>
+                <TextBox x:Name="ManufacturerBox" Watermark="Виробник"/>
+
+                <TextBlock Text="Категорія" Classes="label"/>
+                <ComboBox x:Name="CategoryPicker"
+                          HorizontalAlignment="Stretch"
+                          SelectionChanged="CategoryPicker_SelectionChanged"/>
+
+                <TextBlock Text="СПЕЦИФІЧНІ ХАРАКТЕРИСТИКИ"
+                           FontWeight="Bold" FontSize="13"
+                           Margin="0 14 0 10"/>
+
+                <StackPanel x:Name="SpecificFields" Spacing="0"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0 12 0 0">
+            <Button Grid.Column="1"
+                    Content="Зберегти"
+                    Width="100"
+                    Background="#c8e6c9"
+                    Margin="0 0 8 0"
+                    Click="Save_Click"/>
+            <Button Grid.Column="2"
+                    Content="Скасувати"
+                    Width="100"
+                    Background="#ffcdd2"
+                    Click="Cancel_Click"/>
+        </Grid>
+
+    </Grid>
+</Window>

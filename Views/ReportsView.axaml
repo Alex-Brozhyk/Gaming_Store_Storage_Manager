@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FinaleProject.Views.ReportsView">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12 6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="Margin" Value="0 0 0 4"/>
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel Margin="16" Spacing="14">
+
+        <TextBlock Text="Тип звіту" Classes="label"/>
+        <ComboBox x:Name="ReportTypePicker"
+                  PlaceholderText="Оберіть тип звіту"
+                  Width="280"
+                  Height="32"/>
+
+        <Grid ColumnDefinitions="Auto,32,Auto">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Від дати" Classes="label"/>
+                <DatePicker x:Name="DateFromPicker"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="До дати" Classes="label"/>
+                <DatePicker x:Name="DateToPicker"/>
+            </StackPanel>
+
+        </Grid>
+
+        <TextBlock x:Name="DateHintLabel"
+                   FontSize="13"
+                   Foreground="Gray"/>
+
+        <Button Content="Сформувати звіт"
+                Width="280"
+                Height="34"
+                Background="#c8e6c9"
+                HorizontalContentAlignment="Center"
+                Click="GenerateReport_Click"/>
+
+    </StackPanel>
+</UserControl>
